@@ -1,0 +1,17 @@
+# Cloud overlay (used on the EC2 host): same services minus the local stand-ins (sqlserver, minio),
+# with container logs going to CloudWatch Logs.
+x-logging: &awslogs
+  driver: awslogs
+  options:
+    awslogs-region: ap-southeast-2
+    awslogs-group: /aws-elt-ops-runbook/airflow
+
+services:
+  airflow-scheduler:
+    logging:
+      <<: *awslogs
+      options: {awslogs-region: ap-southeast-2, awslogs-group: /aws-elt-ops-runbook/airflow, awslogs-stream: scheduler}
+  airflow-webserver:
+    logging:
+      <<: *awslogs
+      options: {awslogs-region: ap-southeast-2, awslogs-group: /aws-elt-ops-runbook/airflow, awslogs-stream: webserver}

@@ -1,0 +1,13 @@
+# logical column -> column name in the SQL Server source.
+# The schema-drift runbook (runbooks/schema-drift.md) edits this file after a source rename.
+orders:
+  id: id
+  customer_id: customer_id
+  amount: total_amount
+  status: status
+  updated_at: updated_at
+customers:
+  id: id
+  name: name
+  country: country
+  updated_at: updated_at
