@@ -1,0 +1,32 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uvx ruff check airflow tools source tests
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra fmt -check -recursive
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack
+        run: scripts/dev-up.sh
+      - name: Run every cloud-free test layer (pytest, DAG run, dbt build on the local target, SQL, incident drill)
+        run: scripts/test-all.sh
+      - name: Collect logs on failure
+        if: failure()
+        run: docker compose --profile local logs --tail 200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-output
+          path: proof/phase1-local/tests
