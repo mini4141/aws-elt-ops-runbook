@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uvx ruff check airflow tools source tests
+      - run: uvx ruff@0.8.6 check airflow tools source tests
       - uses: hashicorp/setup-terraform@v3
       - run: terraform -chdir=infra fmt -check -recursive
   test:
