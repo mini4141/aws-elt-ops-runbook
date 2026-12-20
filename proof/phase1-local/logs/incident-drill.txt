@@ -1,0 +1,42 @@
+2026-12-20T07:57:49Z DRILL START (stack: local)
+2026-12-20T07:57:51Z step 1: baseline run
+2026-12-20T07:58:46Z baseline run green
+2026-12-20T07:58:46Z step 2: client application changes 50 orders (new watermark rows)
+2026-12-20T07:58:47Z step 3: INCIDENT: source team renames dbo.orders.amount to total_amount
+2026-12-20T07:58:49Z step 4: next DAG run (hourly schedule)
+2026-12-20T07:59:16Z run manual__2026-12-20T07:58:56+00:00 finished: failed (expected failed at check_schema)
+orders_elt | 2026-12-20T07:58:56+00:00 | extract_orders    | upstream_failed | 2026-12-20T07:58:58.420005+00:00 | 2026-12-20T07:58:58.420005+00:00
+orders_elt | 2026-12-20T07:58:56+00:00 | check_schema      | failed          | 2026-12-20T07:58:57.573168+00:00 | 2026-12-20T07:58:58.165966+00:00
+2026-12-20T07:59:22Z step 5: waiting for the Grafana alert elt_task_failed
+2026-12-20T07:59:26Z ALERT FIRING: {"received_at": "2026-12-20T07:59:25Z", "status": "firing", "alertname": "elt_task_failed", "task_id": "check_schema", "summary": "ELT task check_schema failed in DAG orders_elt", "runbook_url": "https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/schema-drift.md"}
+2026-12-20T07:59:26Z alert links the runbook: https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/schema-drift.md
+2026-12-20T07:59:26Z capturing alert evidence
+01-airflow-dag.png
+02-grafana-elt.png
+03-alert-firing.png
+04-dbt-docs.png
+2026-12-20T07:59:43Z step 6: apply the runbook fix (update the column map)
+orders:
+  id: id
+  customer_id: customer_id
+  amount: total_amount
+  status: status
+  updated_at: updated_at
+customers:
+2026-12-20T07:59:44Z fix applied
+2026-12-20T07:59:44Z step 7: backfill the interval of the failure
+[2026-12-20T08:00:26.349+0000] {dagrun.py:854} INFO - Marking run <DagRun orders_elt @ 2026-12-20 07:00:00+00:00: backfill__2026-12-20T07:00:00+00:00, state:running, queued_at: 2026-12-20 07:59:52.603919+00:00. externally triggered: False> successful
+[2026-12-20T08:00:26.351+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=orders_elt, execution_date=2026-12-20 07:00:00+00:00, run_id=backfill__2026-12-20T07:00:00+00:00, run_start_date=2026-12-20 07:59:53.857912+00:00, run_end_date=2026-12-20 08:00:26.350906+00:00, run_duration=32.492994, state=success, external_trigger=False, run_type=backfill, data_interval_start=2026-12-20 07:00:00+00:00, data_interval_end=2026-12-20 08:00:00+00:00, dag_hash=None
+[2026-12-20T08:00:26.353+0000] {backfill_job_runner.py:464} INFO - [backfill progress] | finished run 1 of 1 | tasks waiting: 0 | succeeded: 10 | running: 0 | failed: 0 | skipped: 0 | deadlocked: 0 | not ready: 0
+[2026-12-20T08:00:27.359+0000] {local_executor.py:423} INFO - Shutting down LocalExecutor; waiting for running tasks to finish.  Signal again if you don't want to wait.
+[2026-12-20T08:00:27.525+0000] {backfill_job_runner.py:1051} INFO - Backfill done for DAG <DAG: orders_elt>. Exiting.
+2026-12-20T08:00:34Z backfill run: backfill__2026-12-20T07:00:00+00:00 success
+orders_elt | 2026-12-20T07:00:00+00:00 | dbt_freshness     | success | 2026-12-20T08:00:15.301309+00:00 | 2026-12-20T08:00:24.779956+00:00
+orders_elt | 2026-12-20T07:00:00+00:00 | dbt_test          | success | 2026-12-20T08:00:15.300691+00:00 | 2026-12-20T08:00:25.851457+00:00
+orders_elt | 2026-12-20T07:00:00+00:00 | reconcile         | success | 2026-12-20T08:00:02.869223+00:00 | 2026-12-20T08:00:03.382164+00:00
+2026-12-20T08:00:41Z step 8: waiting for the alert to resolve
+2026-12-20T08:00:41Z ALERT RESOLVED. dbt tests and source freshness green in the backfill run
+2026-12-20T08:00:42Z TIMELINE: break=2026-12-20T07:58:47Z detect=2026-12-20T07:59:25Z (+38s) fix=2026-12-20T07:59:44Z recover=2026-12-20T08:00:41Z
+2026-12-20T08:00:42Z MTTR (break to recover): 114s; time to detect 38s; detect to fix 19s
+2026-12-20T08:00:42Z postmortem written: docs/postmortems/schema-drift.md
+2026-12-20T08:00:42Z DRILL PASS

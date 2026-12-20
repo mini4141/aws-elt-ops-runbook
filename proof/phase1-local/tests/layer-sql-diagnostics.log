@@ -1,0 +1,43 @@
+== sql/diagnostics/sqlserver-changes.sql
+orders	10000	2026-12-20 07:52:05.361000
+customers	1000	2026-12-20 07:16:13.059000
+== sql/diagnostics/sqlserver-columns.sql
+customers	1	id	int
+customers	2	name	nvarchar
+customers	3	country	char
+customers	4	updated_at	datetime2
+orders	1	id	int
+orders	2	customer_id	int
+orders	3	total_amount	decimal
+orders	4	status	varchar
+orders	5	updated_at	datetime2
+== sql/diagnostics/sqlserver-indexes.sql
+customers	ix_customers_updated_at	11	16
+customers	PK__customer__3213E83F6F7C339B	0	2
+orders	ix_orders_updated_at	11	16
+orders	PK__orders__3213E83FFA6A289E	0	9
+== sql/diagnostics/warehouse-activity.sql
+pid	state	wait_event_type	running_for	query
+== sql/diagnostics/warehouse-table-sizes.sql
+schemaname	relname	approx_rows	total_size
+analytics_marts	dim_customers	1000	136 kB
+analytics_marts	fct_orders	10000	720 kB
+raw	customers	1000	104 kB
+raw	orders	10000	752 kB
+== plan: SQL Server watermark query (index seek expected)
+223
+== plan: warehouse mart query
+QUERY PLAN
+HashAggregate (actual rows=5 loops=1)
+  Group Key: country
+  Batches: 1  Memory Usage: 24kB
+  ->  Seq Scan on fct_orders (actual rows=10000 loops=1)
+Planning Time: 0.481 ms
+Execution Time: 5.872 ms
+QUERY PLAN
+Seq Scan on dim_customers (actual rows=750 loops=1)
+  Filter: (lifetime_value > '1000'::numeric)
+  Rows Removed by Filter: 250
+Planning Time: 0.442 ms
+Execution Time: 0.509 ms
+diagnostics OK

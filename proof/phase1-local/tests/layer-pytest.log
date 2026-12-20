@@ -1,0 +1,11 @@
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+tests/test_dag_integrity.py::test_dag_imports_without_errors
+  /home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184: RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+    return SafeStatsdLogger(statsd, get_validator(), influxdb_tags_enabled, metric_tags_validator)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------- generated xml file: /tmp/pytest.xml ----------------------
+5 passed, 1 warning in 4.62s
+ aws-elt-ops-runbook-airflow-scheduler-1 Copying aws-elt-ops-runbook-airflow-scheduler-1:/tmp/pytest.xml to proof/phase1-local/tests/pytest-junit.xml
+ aws-elt-ops-runbook-airflow-scheduler-1 Copied aws-elt-ops-runbook-airflow-scheduler-1:/tmp/pytest.xml to proof/phase1-local/tests/pytest-junit.xml
