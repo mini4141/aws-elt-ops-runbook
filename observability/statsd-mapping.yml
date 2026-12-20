@@ -1,0 +1,27 @@
+mappings:
+  - match: "airflow.dagrun.duration.*.*"
+    name: airflow_dagrun_duration_seconds
+    labels: {state: "$1", dag_id: "$2"}
+  - match: "airflow.ti.finish.*.*.*"
+    name: airflow_ti_finish_total
+    match_metric_type: counter
+    labels: {dag_id: "$1", task_id: "$2", state: "$3"}
+  - match: "airflow.dag.*.*.duration"
+    name: airflow_task_duration_seconds
+    labels: {dag_id: "$1", task_id: "$2"}
+  - match: "airflow.elt.task_failed.*"
+    name: elt_task_failed
+    match_metric_type: gauge
+    labels: {task_id: "$1"}
+  - match: "airflow.elt.rows_loaded.*"
+    name: elt_rows_loaded
+    match_metric_type: gauge
+    labels: {table: "$1"}
+  - match: "airflow.elt.freshness_lag_seconds.*"
+    name: elt_freshness_lag_seconds
+    match_metric_type: gauge
+    labels: {table: "$1"}
+  - match: "airflow.elt.reconcile_diff.*"
+    name: elt_reconcile_diff
+    match_metric_type: gauge
+    labels: {table: "$1"}

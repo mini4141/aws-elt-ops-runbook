@@ -1,0 +1,51 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: elt-alerts
+    folder: ELT
+    interval: 10s
+    rules:
+      - uid: elt-task-failed
+        title: elt_task_failed
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: OK
+        labels:
+          severity: page
+        annotations:
+          summary: "ELT task {{ $labels.task_id }} failed in DAG orders_elt"
+          runbook_url: 'https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/{{ if or (eq $labels.task_id "check_schema") (eq $labels.task_id "extract_orders") (eq $labels.task_id "extract_customers") }}schema-drift.md{{ else }}task-failed.md{{ end }}'
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "max by (task_id) (elt_task_failed)", instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, settings: {mode: dropNN}}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: B, conditions: [{evaluator: {type: gt, params: [0]}}]}
+      - uid: elt-freshness-lag
+        title: elt_freshness_lag
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: OK
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Table {{ $labels.table }} has not been loaded for more than 2 hours"
+          runbook_url: 'https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/freshness-lag.md'
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "max by (table) (elt_freshness_lag_seconds)", instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, settings: {mode: dropNN}}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: B, conditions: [{evaluator: {type: gt, params: [7200]}}]}
