@@ -97,6 +97,9 @@ cat > "$JSON" <<J
 J
 say "TIMELINE: break=$T_BREAK detect=$T_DETECT (+${D_DETECT}s) fix=$T_FIX recover=$T_RECOVER"
 say "MTTR (break to recover): ${D_RECOVER}s; time to detect ${D_DETECT}s; detect to fix ${D_FIX}s"
+say "cleanup: restore the baseline schema and column map (the drill is re-runnable)"
+src "EXEC sp_rename 'dbo.orders.total_amount', 'amount', 'COLUMN'"
+"$ROOT/scripts/apply-column-map.sh" orders amount amount >/dev/null
 if [ -z "${DRILL_STACK:-}" ]; then
   python tools/report.py postmortem --timeline "$JSON" --template docs/postmortems/TEMPLATE.md --out docs/postmortems/schema-drift.md >/dev/null
   say "postmortem written: docs/postmortems/schema-drift.md"

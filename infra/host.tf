@@ -62,5 +62,11 @@ resource "aws_instance" "host" {
     http_tokens                 = "required"
     http_put_response_hop_limit = 2
   }
+  volume_tags = {
+    Project   = var.project
+    Ephemeral = "true"
+    ManagedBy = "terraform"
+    Owner     = "alvieirvansyah"
+  }
   tags = { Name = "${var.project}-airflow" }
 }

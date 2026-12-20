@@ -3,7 +3,7 @@
 orders:
   id: id
   customer_id: customer_id
-  amount: total_amount
+  amount: amount
   status: status
   updated_at: updated_at
 customers:
