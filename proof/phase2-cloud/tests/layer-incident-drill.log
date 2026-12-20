@@ -1,0 +1,47 @@
+2026-12-20T08:42:38Z DRILL START (stack: cloud)
+2026-12-20T08:42:39Z step 1: baseline run
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+2026-12-20T08:43:27Z baseline run green
+2026-12-20T08:43:27Z step 2: client application changes 50 orders (new watermark rows)
+2026-12-20T08:43:27Z step 3: INCIDENT: source team renames dbo.orders.amount to total_amount
+2026-12-20T08:43:29Z step 4: next DAG run (hourly schedule)
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+2026-12-20T08:43:48Z run manual__2026-12-20T08:43:33+00:00 finished: failed (expected failed at check_schema)
+orders_elt | 2026-12-20T08:43:33+00:00 | check_schema      | failed          | 2026-12-20T08:43:34.975202+00:00 | 2026-12-20T08:43:35.522774+00:00
+orders_elt | 2026-12-20T08:43:33+00:00 | extract_orders    | upstream_failed | 2026-12-20T08:43:35.653590+00:00 | 2026-12-20T08:43:35.653590+00:00
+2026-12-20T08:43:52Z step 5: waiting for the Grafana alert elt_task_failed
+2026-12-20T08:43:55Z ALERT FIRING: {"received_at": "2026-12-20T08:43:55Z", "status": "firing", "alertname": "elt_task_failed", "task_id": "check_schema", "summary": "ELT task check_schema failed in DAG orders_elt", "runbook_url": "https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/schema-drift.md"}
+2026-12-20T08:43:55Z alert links the runbook: https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/schema-drift.md
+2026-12-20T08:43:55Z step 6: apply the runbook fix (update the column map)
+orders:
+  id: id
+  customer_id: customer_id
+  amount: total_amount
+  status: status
+  updated_at: updated_at
+customers:
+2026-12-20T08:43:55Z fix applied
+2026-12-20T08:43:55Z step 7: backfill the interval of the failure
+[2026-12-20T08:44:33.515+0000] {dagrun.py:854} INFO - Marking run <DagRun orders_elt @ 2026-12-20 08:00:00+00:00: backfill__2026-12-20T08:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-20T08:44:33.516+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=orders_elt, execution_date=2026-12-20 08:00:00+00:00, run_id=backfill__2026-12-20T08:00:00+00:00, run_start_date=2026-12-20 08:43:59.868738+00:00, run_end_date=2026-12-20 08:44:33.516670+00:00, run_duration=33.647932, state=success, external_trigger=False, run_type=backfill, data_interval_start=2026-12-20 08:00:00+00:00, data_interval_end=2026-12-20 09:00:00+00:00, dag_hash=None
+[2026-12-20T08:44:33.519+0000] {backfill_job_runner.py:464} INFO - [backfill progress] | finished run 1 of 1 | tasks waiting: 0 | succeeded: 10 | running: 0 | failed: 0 | skipped: 0 | deadlocked: 0 | not ready: 0
+[2026-12-20T08:44:34.523+0000] {local_executor.py:423} INFO - Shutting down LocalExecutor; waiting for running tasks to finish.  Signal again if you don't want to wait.
+[2026-12-20T08:44:34.652+0000] {backfill_job_runner.py:1051} INFO - Backfill done for DAG <DAG: orders_elt>. Exiting.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+2026-12-20T08:44:40Z backfill run: backfill__2026-12-20T08:00:00+00:00 success
+orders_elt | 2026-12-20T08:00:00+00:00 | reconcile         | success | 2026-12-20T08:44:08.275357+00:00 | 2026-12-20T08:44:08.692673+00:00
+orders_elt | 2026-12-20T08:00:00+00:00 | dbt_test          | success | 2026-12-20T08:44:21.242782+00:00 | 2026-12-20T08:44:32.462909+00:00
+orders_elt | 2026-12-20T08:00:00+00:00 | dbt_freshness     | success | 2026-12-20T08:44:21.242782+00:00 | 2026-12-20T08:44:31.297922+00:00
+2026-12-20T08:44:44Z step 8: waiting for the alert to resolve
+2026-12-20T08:44:44Z ALERT RESOLVED. dbt tests and source freshness green in the backfill run
+2026-12-20T08:44:44Z TIMELINE: break=2026-12-20T08:43:27Z detect=2026-12-20T08:43:55Z (+28s) fix=2026-12-20T08:43:55Z recover=2026-12-20T08:44:44Z
+2026-12-20T08:44:44Z MTTR (break to recover): 77s; time to detect 28s; detect to fix 0s
+2026-12-20T08:44:44Z cleanup: restore the baseline schema and column map (the drill is re-runnable)
+2026-12-20T08:44:44Z DRILL PASS
+

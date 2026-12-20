@@ -1,0 +1,24 @@
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
+dag_id     | execution_date            | task_id           | state   | start_date                       | end_date                        
+===========+===========================+===================+=========+==================================+=================================
+orders_elt | 2026-12-20T08:40:24+00:00 | dbt_test          | success | 2026-12-20T08:41:37.991441+00:00 | 2026-12-20T08:41:52.738843+00:00
+orders_elt | 2026-12-20T08:40:24+00:00 | check_schema      | success | 2026-12-20T08:40:26.376492+00:00 | 2026-12-20T08:40:27.321729+00:00
+orders_elt | 2026-12-20T08:40:24+00:00 | load_orders       | success | 2026-12-20T08:40:50.084560+00:00 | 2026-12-20T08:40:53.730825+00:00
+orders_elt | 2026-12-20T08:40:24+00:00 | extract_customers | success | 2026-12-20T08:40:29.085050+00:00 | 2026-12-20T08:40:48.317524+00:00
+orders_elt | 2026-12-20T08:40:24+00:00 | extract_orders    | success | 2026-12-20T08:40:29.262895+00:00 | 2026-12-20T08:40:48.426370+00:00
+orders_elt | 2026-12-20T08:40:24+00:00 | freshness_metric  | success | 2026-12-20T08:41:19.276520+00:00 | 2026-12-20T08:41:20.244422+00:00
+orders_elt | 2026-12-20T08:40:24+00:00 | load_customers    | success | 2026-12-20T08:41:14.493094+00:00 | 2026-12-20T08:41:16.814171+00:00
+orders_elt | 2026-12-20T08:40:24+00:00 | reconcile         | success | 2026-12-20T08:41:17.569537+00:00 | 2026-12-20T08:41:18.527299+00:00
+orders_elt | 2026-12-20T08:40:24+00:00 | dbt_freshness     | success | 2026-12-20T08:41:38.026729+00:00 | 2026-12-20T08:41:51.709643+00:00
+orders_elt | 2026-12-20T08:40:24+00:00 | dbt_run           | success | 2026-12-20T08:41:21.731557+00:00 | 2026-12-20T08:41:36.945389+00:00
+                                                                                                                                          
+

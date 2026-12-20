@@ -1,24 +1,24 @@
-2026-12-20T08:11:13Z DRILL START (stack: local)
-2026-12-20T08:11:15Z step 1: baseline run
+2026-12-20T08:37:36Z DRILL START (stack: local)
+2026-12-20T08:37:38Z step 1: baseline run
 /home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
 /home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
 /home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
 /home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
 /home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
-2026-12-20T08:12:14Z baseline run green
-2026-12-20T08:12:14Z step 2: client application changes 50 orders (new watermark rows)
-2026-12-20T08:12:15Z step 3: INCIDENT: source team renames dbo.orders.amount to total_amount
-2026-12-20T08:12:18Z step 4: next DAG run (hourly schedule)
+2026-12-20T08:38:48Z baseline run green
+2026-12-20T08:38:48Z step 2: client application changes 50 orders (new watermark rows)
+2026-12-20T08:38:50Z step 3: INCIDENT: source team renames dbo.orders.amount to total_amount
+2026-12-20T08:38:53Z step 4: next DAG run (hourly schedule)
 /home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
 /home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
-2026-12-20T08:12:35Z run manual__2026-12-20T08:12:26+00:00 finished: failed (expected failed at check_schema)
-orders_elt | 2026-12-20T08:12:26+00:00 | extract_orders    | upstream_failed | 2026-12-20T08:12:28.193962+00:00 | 2026-12-20T08:12:28.193962+00:00
-orders_elt | 2026-12-20T08:12:26+00:00 | check_schema      | failed          | 2026-12-20T08:12:27.196367+00:00 | 2026-12-20T08:12:28.013999+00:00
-2026-12-20T08:12:42Z step 5: waiting for the Grafana alert elt_task_failed
-2026-12-20T08:13:08Z ALERT FIRING: {"received_at": "2026-12-20T08:13:05Z", "status": "firing", "alertname": "elt_task_failed", "task_id": "check_schema", "summary": "ELT task check_schema failed in DAG orders_elt", "runbook_url": "https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/schema-drift.md"}
-2026-12-20T08:13:08Z alert links the runbook: https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/schema-drift.md
-2026-12-20T08:13:08Z capturing alert evidence
-2026-12-20T08:13:27Z step 6: apply the runbook fix (update the column map)
+2026-12-20T08:39:12Z run manual__2026-12-20T08:39:02+00:00 finished: failed (expected failed at check_schema)
+orders_elt | 2026-12-20T08:39:02+00:00 | check_schema      | failed          | 2026-12-20T08:39:03.594833+00:00 | 2026-12-20T08:39:04.511069+00:00
+orders_elt | 2026-12-20T08:39:02+00:00 | extract_orders    | upstream_failed | 2026-12-20T08:39:04.732881+00:00 | 2026-12-20T08:39:04.732881+00:00
+2026-12-20T08:39:19Z step 5: waiting for the Grafana alert elt_task_failed
+2026-12-20T08:39:19Z ALERT FIRING: {"received_at": "2026-12-20T08:39:15Z", "status": "firing", "alertname": "elt_task_failed", "task_id": "check_schema", "summary": "ELT task check_schema failed in DAG orders_elt", "runbook_url": "https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/schema-drift.md"}
+2026-12-20T08:39:19Z alert links the runbook: https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/schema-drift.md
+2026-12-20T08:39:20Z capturing alert evidence
+2026-12-20T08:39:37Z step 6: apply the runbook fix (update the column map)
 orders:
   id: id
   customer_id: customer_id
@@ -26,22 +26,22 @@ orders:
   status: status
   updated_at: updated_at
 customers:
-2026-12-20T08:13:28Z fix applied
-2026-12-20T08:13:28Z step 7: backfill the interval of the failure
-[2026-12-20T08:14:11.394+0000] {dagrun.py:854} INFO - Marking run <DagRun orders_elt @ 2026-12-20 08:00:00+00:00: backfill__2026-12-20T08:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
-[2026-12-20T08:14:11.395+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=orders_elt, execution_date=2026-12-20 08:00:00+00:00, run_id=backfill__2026-12-20T08:00:00+00:00, run_start_date=2026-12-20 08:13:36.755565+00:00, run_end_date=2026-12-20 08:14:11.395451+00:00, run_duration=34.639886, state=success, external_trigger=False, run_type=backfill, data_interval_start=2026-12-20 08:00:00+00:00, data_interval_end=2026-12-20 09:00:00+00:00, dag_hash=None
-[2026-12-20T08:14:11.400+0000] {backfill_job_runner.py:464} INFO - [backfill progress] | finished run 1 of 1 | tasks waiting: 0 | succeeded: 10 | running: 0 | failed: 0 | skipped: 0 | deadlocked: 0 | not ready: 0
-[2026-12-20T08:14:12.422+0000] {local_executor.py:423} INFO - Shutting down LocalExecutor; waiting for running tasks to finish.  Signal again if you don't want to wait.
-[2026-12-20T08:14:12.577+0000] {backfill_job_runner.py:1051} INFO - Backfill done for DAG <DAG: orders_elt>. Exiting.
+2026-12-20T08:39:38Z fix applied
+2026-12-20T08:39:38Z step 7: backfill the interval of the failure
+[2026-12-20T08:40:28.447+0000] {dagrun.py:854} INFO - Marking run <DagRun orders_elt @ 2026-12-20 08:00:00+00:00: backfill__2026-12-20T08:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-20T08:40:28.448+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=orders_elt, execution_date=2026-12-20 08:00:00+00:00, run_id=backfill__2026-12-20T08:00:00+00:00, run_start_date=2026-12-20 08:39:46.805493+00:00, run_end_date=2026-12-20 08:40:28.448497+00:00, run_duration=41.643004, state=success, external_trigger=False, run_type=backfill, data_interval_start=2026-12-20 08:00:00+00:00, data_interval_end=2026-12-20 09:00:00+00:00, dag_hash=None
+[2026-12-20T08:40:28.452+0000] {backfill_job_runner.py:464} INFO - [backfill progress] | finished run 1 of 1 | tasks waiting: 0 | succeeded: 10 | running: 0 | failed: 0 | skipped: 0 | deadlocked: 0 | not ready: 0
+[2026-12-20T08:40:29.470+0000] {local_executor.py:423} INFO - Shutting down LocalExecutor; waiting for running tasks to finish.  Signal again if you don't want to wait.
+[2026-12-20T08:40:29.629+0000] {backfill_job_runner.py:1051} INFO - Backfill done for DAG <DAG: orders_elt>. Exiting.
 /home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/statsd_logger.py:184 RemovedInAirflow3Warning: The basic metric validator will be deprecated in the future in favor of pattern-matching.  You can try this now by setting config option metrics_use_pattern_match to True.
-2026-12-20T08:14:21Z backfill run: backfill__2026-12-20T08:00:00+00:00 success
-orders_elt | 2026-12-20T08:00:00+00:00 | dbt_freshness     | success | 2026-12-20T08:14:01.405653+00:00 | 2026-12-20T08:14:10.563478+00:00
-orders_elt | 2026-12-20T08:00:00+00:00 | reconcile         | success | 2026-12-20T08:13:46.703593+00:00 | 2026-12-20T08:13:47.313521+00:00
-orders_elt | 2026-12-20T08:00:00+00:00 | dbt_test          | success | 2026-12-20T08:14:01.407591+00:00 | 2026-12-20T08:14:11.230313+00:00
-2026-12-20T08:14:28Z step 8: waiting for the alert to resolve
-2026-12-20T08:14:28Z ALERT RESOLVED. dbt tests and source freshness green in the backfill run
-2026-12-20T08:14:29Z TIMELINE: break=2026-12-20T08:12:15Z detect=2026-12-20T08:13:07Z (+52s) fix=2026-12-20T08:13:28Z recover=2026-12-20T08:14:28Z
-2026-12-20T08:14:29Z MTTR (break to recover): 133s; time to detect 52s; detect to fix 21s
-2026-12-20T08:14:29Z cleanup: restore the baseline schema and column map (the drill is re-runnable)
-2026-12-20T08:14:32Z postmortem written: docs/postmortems/schema-drift.md
-2026-12-20T08:14:32Z DRILL PASS
+2026-12-20T08:40:38Z backfill run: backfill__2026-12-20T08:00:00+00:00 success
+orders_elt | 2026-12-20T08:00:00+00:00 | dbt_freshness     | success | 2026-12-20T08:40:16.481790+00:00 | 2026-12-20T08:40:26.566038+00:00
+orders_elt | 2026-12-20T08:00:00+00:00 | dbt_test          | success | 2026-12-20T08:40:16.409485+00:00 | 2026-12-20T08:40:27.487214+00:00
+orders_elt | 2026-12-20T08:00:00+00:00 | reconcile         | success | 2026-12-20T08:39:58.400142+00:00 | 2026-12-20T08:39:59.078778+00:00
+2026-12-20T08:40:44Z step 8: waiting for the alert to resolve
+2026-12-20T08:40:45Z ALERT RESOLVED. dbt tests and source freshness green in the backfill run
+2026-12-20T08:40:46Z TIMELINE: break=2026-12-20T08:38:50Z detect=2026-12-20T08:39:19Z (+29s) fix=2026-12-20T08:39:38Z recover=2026-12-20T08:40:45Z
+2026-12-20T08:40:46Z MTTR (break to recover): 115s; time to detect 29s; detect to fix 19s
+2026-12-20T08:40:46Z cleanup: restore the baseline schema and column map (the drill is re-runnable)
+2026-12-20T08:40:48Z postmortem written: docs/postmortems/schema-drift.md
+2026-12-20T08:40:48Z DRILL PASS

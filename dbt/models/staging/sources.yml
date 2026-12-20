@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: raw
-    schema: raw
+    schema: elt_raw
     loaded_at_field: _loaded_at
     freshness:
       warn_after: {count: 90, period: minute}

@@ -31,7 +31,14 @@ for (const pair of shots) {
   file = fileName;
   if (shot === "airflow-dag") {
     await airflowLogin();
-    await page.goto(`${e.AIRFLOW_URL}/dags/orders_elt/graph`);
+    // Show the newest green run: the graph then shows every task of the pipeline succeeding.
+    const runId = await page.evaluate(async () => {
+      const r = await fetch("/api/v1/dags/orders_elt/dagRuns?state=success&order_by=-start_date&limit=1");
+      const body = await r.json();
+      return body.dag_runs?.[0]?.dag_run_id ?? "";
+    });
+    const query = runId ? `?dag_run_id=${encodeURIComponent(runId)}&tab=graph` : "/graph";
+    await page.goto(runId ? `${e.AIRFLOW_URL}/dags/orders_elt/grid${query}` : `${e.AIRFLOW_URL}/dags/orders_elt/graph`);
     await page.waitForTimeout(6000);
     await page.screenshot({ path: out() });
   } else if (shot === "grafana-elt") {

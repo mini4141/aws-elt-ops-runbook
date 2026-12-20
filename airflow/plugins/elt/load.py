@@ -1,4 +1,4 @@
-"""Load Parquet from the lake into the warehouse raw schema (idempotent upsert by key)."""
+"""Load Parquet from the lake into the warehouse elt_raw schema (idempotent upsert by key)."""
 from __future__ import annotations
 
 import csv
@@ -11,7 +11,7 @@ from elt import clients, metrics
 from elt.settings import TABLES, env
 
 BASE_DDL = """
-CREATE SCHEMA IF NOT EXISTS raw;
+CREATE SCHEMA IF NOT EXISTS elt_raw;
 CREATE SCHEMA IF NOT EXISTS ops;
 CREATE TABLE IF NOT EXISTS ops.watermarks (table_name varchar(50), last_value timestamp);
 """
@@ -22,7 +22,7 @@ def ensure_tables(cur) -> None:
         if stmt.strip():
             cur.execute(stmt)
     for table, spec in TABLES.items():
-        cur.execute(f"CREATE TABLE IF NOT EXISTS raw.{table} ({spec['ddl']}, _loaded_at timestamp)")
+        cur.execute(f"CREATE TABLE IF NOT EXISTS elt_raw.{table} ({spec['ddl']}, _loaded_at timestamp)")
 
 
 def stage_postgres(cur, table: str, key: str) -> None:
@@ -56,26 +56,26 @@ def load(table: str, key: str, max_updated_at: str) -> dict:
         (stage_redshift if kind == "redshift" else stage_postgres)(cur, table, key)
         cur.execute(f"SELECT COUNT(*) FROM stage_{table}")
         staged = cur.fetchone()[0]
-        cur.execute(f"DELETE FROM raw.{table} USING stage_{table} WHERE raw.{table}.{spec['key']} = stage_{table}.{spec['key']}")
-        cur.execute(f"INSERT INTO raw.{table} ({cols}, _loaded_at) SELECT {cols}, %s FROM stage_{table}", (now,))
+        cur.execute(f"DELETE FROM elt_raw.{table} USING stage_{table} WHERE elt_raw.{table}.{spec['key']} = stage_{table}.{spec['key']}")
+        cur.execute(f"INSERT INTO elt_raw.{table} ({cols}, _loaded_at) SELECT {cols}, %s FROM stage_{table}", (now,))
         if staged:
             cur.execute("DELETE FROM ops.watermarks WHERE table_name = %s", (table,))
             cur.execute("INSERT INTO ops.watermarks VALUES (%s, %s)", (table, max_updated_at))
         conn.commit()
     metrics.gauge(f"rows_loaded.{table}", staged)
-    print(f"load {table}: {staged} rows into raw.{table} ({kind})")
+    print(f"load {table}: {staged} rows into elt_raw.{table} ({kind})")
     return {"table": table, "rows": staged}
 
 
 def reconcile(table: str) -> int:
-    """Compare row counts between the source and raw.<table>; return the difference."""
+    """Compare row counts between the source and elt_raw.<table>; return the difference."""
     with clients.source_conn() as src:
         cur = src.cursor()
         cur.execute(f"SELECT COUNT(*) FROM dbo.[{TABLES[table]['source_table']}]")
         source_rows = cur.fetchone()[0]
     with clients.warehouse_conn() as wh:
         cur = wh.cursor()
-        cur.execute(f"SELECT COUNT(*) FROM raw.{table}")
+        cur.execute(f"SELECT COUNT(*) FROM elt_raw.{table}")
         raw_rows = cur.fetchone()[0]
         wh.commit()
     diff = abs(source_rows - raw_rows)
@@ -88,7 +88,7 @@ def freshness_lag_seconds(table: str) -> float:
     """Seconds since this table was last loaded (the source of the elt_freshness_lag alert)."""
     with clients.warehouse_conn() as wh:
         cur = wh.cursor()
-        cur.execute(f"SELECT MAX(_loaded_at) FROM raw.{table}")
+        cur.execute(f"SELECT MAX(_loaded_at) FROM elt_raw.{table}")
         last = cur.fetchone()[0]
         wh.commit()
     lag = (datetime.now(timezone.utc).replace(tzinfo=None) - last).total_seconds() if last else 1e9

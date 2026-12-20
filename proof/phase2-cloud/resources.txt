@@ -1,0 +1,63 @@
+# Deployed cloud resources (ap-southeast-2). Account id and deployer IP redacted.
+
+## Terraform outputs
+bucket = "aws-elt-ops-runbook-7e5b92"
+host_public_ip = <redacted>
+instance_id = "i-0fe30c2558440ed70"
+rds_endpoint = "aws-elt-ops-runbook.c7uuag6y6eil.ap-southeast-2.rds.amazonaws.com"
+redshift_copy_role_arn = "arn:aws:iam::<account-id>:role/aws-elt-ops-runbook-redshift-copy"
+redshift_endpoint = "aws-elt-ops-runbook.<account-id>.ap-southeast-2.redshift-serverless.amazonaws.com"
+redshift_workgroup = "aws-elt-ops-runbook"
+secret_id = "arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:aws-elt-ops-runbook/app-7e5b92-LphmBT"
+
+## EC2
+i-0fe30c2558440ed70	t3.medium	running	ap-southeast-2a
+
+## RDS for SQL Server
+aws-elt-ops-runbook	sqlserver-ex	16.00.4325.4.v1	db.t3.small	available	False	False
+
+## Redshift Serverless
+aws-elt-ops-runbook	AVAILABLE	8	False	False
+aws-elt-ops-runbook	AVAILABLE	warehouse
+connectionlog	userlog
+
+## S3 (lake bucket, landing objects)
+2026-12-20 15:19:36     206183 landing/orders/scheduled__2026-12-20T0700000000.parquet
+
+Total Objects: 14
+   Total Size: 1138486
+
+## Secrets Manager
+aws-elt-ops-runbook/app-7e5b92
+
+## CloudWatch Logs
+/aws-elt-ops-runbook/airflow	1
+/aws/redshift/aws-elt-ops-runbook/connectionlog	None
+/aws/redshift/serverless/aws-elt-ops-runbook/connectionlog	1
+/aws/redshift/serverless/aws-elt-ops-runbook/userlog	1
+
+## IAM roles
+aws-elt-ops-runbook-host	aws-elt-ops-runbook-redshift-copy
+
+## Tagging API (Project=aws-elt-ops-runbook)
+arn:aws:ec2:ap-southeast-2:<account-id>:instance/i-0fe30c2558440ed70
+arn:aws:ec2:ap-southeast-2:<account-id>:security-group/sg-098720f4c7f1513d2
+arn:aws:rds:ap-southeast-2:<account-id>:db:aws-elt-ops-runbook
+arn:aws:rds:ap-southeast-2:<account-id>:subgrp:aws-elt-ops-runbook
+arn:aws:ec2:ap-southeast-2:<account-id>:security-group/sg-0d7754ca8a7264b1b
+arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-07e3aad90883c07be
+arn:aws:ec2:ap-southeast-2:<account-id>:vpc-endpoint/vpce-0724866d562871a56
+arn:aws:redshift-serverless:ap-southeast-2:<account-id>:namespace/6c1e34e1-b4b5-4e95-a83f-c6c171eca88b
+arn:aws:s3:::aws-elt-ops-runbook-7e5b92
+arn:aws:secretsmanager:ap-southeast-2:<account-id>:secret:aws-elt-ops-runbook/app-7e5b92-LphmBT
+arn:aws:ec2:ap-southeast-2:<account-id>:internet-gateway/igw-08c9da6ee90a6366c
+arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-00755be830d12c869
+arn:aws:ec2:ap-southeast-2:<account-id>:volume/vol-05bc896f81430f035
+arn:aws:ec2:ap-southeast-2:<account-id>:vpc/vpc-03023be9dededf52b
+arn:aws:logs:ap-southeast-2:<account-id>:log-group:/aws/redshift/serverless/aws-elt-ops-runbook/userlog
+arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-0477c925cfed204e1
+arn:aws:logs:ap-southeast-2:<account-id>:log-group:/aws-elt-ops-runbook/airflow
+arn:aws:logs:ap-southeast-2:<account-id>:log-group:/aws/redshift/serverless/aws-elt-ops-runbook/connectionlog
+arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-05c5aac46096e8363
+arn:aws:redshift-serverless:ap-southeast-2:<account-id>:workgroup/7a4ca05e-7700-4548-ad96-fa2024608d52
+arn:aws:ec2:ap-southeast-2:<account-id>:route-table/rtb-095161a0051d587a2

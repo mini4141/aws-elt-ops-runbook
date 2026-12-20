@@ -20,7 +20,7 @@ Nothing is loaded while the DAG is red, so `elt_freshness_lag` will follow after
 3. Check `dbt_test` and `dbt_freshness` are green and the alert resolved.
 
 ## Verify
-- `reconcile` shows row counts equal between source and `raw.*`.
+- `reconcile` shows row counts equal between source and `elt_raw.*`.
 - Grafana `ELT operations`: task failed = 0, freshness lag below 1 hour.
 
 ## Prevent

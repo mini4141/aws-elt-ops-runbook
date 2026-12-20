@@ -1,0 +1,14 @@
+----- task extract_orders
+[2026-12-20T08:40:48.322+0000] {logging_mixin.py:190} INFO - extract orders: 10000 rows since 1900-01-01 00:00:00 -> s3://aws-elt-ops-runbook-7e5b92/landing/orders/manual__2026-12-20T0840240000.parquet
+----- task load_orders
+[2026-12-20T08:40:53.682+0000] {logging_mixin.py:190} INFO - load orders: 10000 rows into elt_raw.orders (redshift)
+----- task extract_customers
+[2026-12-20T08:40:48.196+0000] {logging_mixin.py:190} INFO - extract customers: 1000 rows since 1900-01-01 00:00:00 -> s3://aws-elt-ops-runbook-7e5b92/landing/customers/manual__2026-12-20T0840240000.parquet
+----- task load_customers
+----- task reconcile
+[2026-12-20T08:41:17.569+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: orders_elt.reconcile manual__2026-12-20T08:40:24+00:00 [queued]>
+[2026-12-20T08:41:17.586+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: orders_elt.reconcile manual__2026-12-20T08:40:24+00:00 [queued]>
+[2026-12-20T08:41:17.726+0000] {task_command.py:467} INFO - Running <TaskInstance: orders_elt.reconcile manual__2026-12-20T08:40:24+00:00 [running]> on host 33548732f6e5
+[2026-12-20T08:41:18.186+0000] {logging_mixin.py:190} INFO - reconcile orders: source=10000 raw=10000 diff=0
+[2026-12-20T08:41:18.502+0000] {logging_mixin.py:190} INFO - reconcile customers: source=1000 raw=1000 diff=0
+

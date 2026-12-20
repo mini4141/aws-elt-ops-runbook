@@ -1,0 +1,111 @@
+[0m08:42:07  Running with dbt=1.9.4
+[0m08:42:07  [[33mWARNING[0m]: Deprecated functionality
+The `log-path` config in `dbt_project.yml` has been deprecated, and will no
+longer be supported in a future version of dbt-core. If you wish to write dbt
+logs to a custom directory, please use the --log-path CLI flag or DBT_LOG_PATH
+env var instead.
+[0m08:42:07  [[33mWARNING[0m]: Deprecated functionality
+The `target-path` config in `dbt_project.yml` has been deprecated, and will no
+longer be supported in a future version of dbt-core. If you wish to write dbt
+artifacts to a custom directory, please use the --target-path CLI flag or
+DBT_TARGET_PATH env var instead.
+[0m08:42:07  Registered adapter: redshift=1.9.5
+[0m08:42:08  Found 5 models, 14 data tests, 2 sources, 508 macros
+[0m08:42:08  
+[0m08:42:08  Concurrency: 4 threads (target='redshift')
+[0m08:42:08  
+[0m08:42:09  1 of 19 START sql view model analytics_staging.stg_customers ................... [RUN]
+[0m08:42:09  2 of 19 START sql view model analytics_staging.stg_orders ...................... [RUN]
+[0m08:42:10  1 of 19 OK created sql view model analytics_staging.stg_customers .............. [[32mSUCCESS[0m in 0.98s]
+[0m08:42:10  2 of 19 OK created sql view model analytics_staging.stg_orders ................. [[32mSUCCESS[0m in 0.99s]
+[0m08:42:10  3 of 19 START test not_null_stg_customers_customer_id .......................... [RUN]
+[0m08:42:10  4 of 19 START test unique_stg_customers_customer_id ............................ [RUN]
+[0m08:42:10  5 of 19 START test not_null_stg_orders_order_id ................................ [RUN]
+[0m08:42:10  6 of 19 START test unique_stg_orders_order_id .................................. [RUN]
+[0m08:42:10  6 of 19 PASS unique_stg_orders_order_id ........................................ [[32mPASS[0m in 0.35s]
+[0m08:42:10  3 of 19 PASS not_null_stg_customers_customer_id ................................ [[32mPASS[0m in 0.40s]
+[0m08:42:10  5 of 19 PASS not_null_stg_orders_order_id ...................................... [[32mPASS[0m in 0.38s]
+[0m08:42:10  4 of 19 PASS unique_stg_customers_customer_id .................................. [[32mPASS[0m in 0.40s]
+[0m08:42:10  7 of 19 START sql view model analytics_staging.int_orders_enriched ............. [RUN]
+[0m08:42:11  7 of 19 OK created sql view model analytics_staging.int_orders_enriched ........ [[32mSUCCESS[0m in 0.40s]
+[0m08:42:11  8 of 19 START sql incremental model analytics_marts.fct_orders ................. [RUN]
+[0m08:42:12  8 of 19 OK created sql incremental model analytics_marts.fct_orders ............ [[32mSUCCESS[0m in 1.72s]
+[0m08:42:12  9 of 19 START test accepted_values_fct_orders_status__placed__paid__shipped__cancelled  [RUN]
+[0m08:42:12  10 of 19 START test assert_fct_total_matches_raw ............................... [RUN]
+[0m08:42:12  11 of 19 START test not_null_fct_orders_amount ................................. [RUN]
+[0m08:42:12  12 of 19 START test not_null_fct_orders_customer_id ............................ [RUN]
+[0m08:42:13  12 of 19 PASS not_null_fct_orders_customer_id .................................. [[32mPASS[0m in 0.37s]
+[0m08:42:13  13 of 19 START test not_null_fct_orders_order_id ............................... [RUN]
+[0m08:42:13  10 of 19 PASS assert_fct_total_matches_raw ..................................... [[32mPASS[0m in 0.48s]
+[0m08:42:13  14 of 19 START test unique_fct_orders_order_id ................................. [RUN]
+[0m08:42:13  11 of 19 PASS not_null_fct_orders_amount ....................................... [[32mPASS[0m in 0.49s]
+[0m08:42:13  9 of 19 PASS accepted_values_fct_orders_status__placed__paid__shipped__cancelled  [[32mPASS[0m in 0.57s]
+[0m08:42:13  13 of 19 PASS not_null_fct_orders_order_id ..................................... [[32mPASS[0m in 0.20s]
+[0m08:42:13  14 of 19 PASS unique_fct_orders_order_id ....................................... [[32mPASS[0m in 0.19s]
+[0m08:42:13  15 of 19 START sql table model analytics_marts.dim_customers ................... [RUN]
+[0m08:42:14  15 of 19 OK created sql table model analytics_marts.dim_customers .............. [[32mSUCCESS[0m in 0.84s]
+[0m08:42:14  16 of 19 START test not_null_dim_customers_customer_id ......................... [RUN]
+[0m08:42:14  17 of 19 START test not_null_dim_customers_orders_count ........................ [RUN]
+[0m08:42:14  18 of 19 START test relationships_fct_orders_customer_id__customer_id__ref_dim_customers_  [RUN]
+[0m08:42:14  19 of 19 START test unique_dim_customers_customer_id ........................... [RUN]
+[0m08:42:14  16 of 19 PASS not_null_dim_customers_customer_id ............................... [[32mPASS[0m in 0.29s]
+[0m08:42:14  17 of 19 PASS not_null_dim_customers_orders_count .............................. [[32mPASS[0m in 0.37s]
+[0m08:42:14  19 of 19 PASS unique_dim_customers_customer_id ................................. [[32mPASS[0m in 0.37s]
+[0m08:42:14  18 of 19 PASS relationships_fct_orders_customer_id__customer_id__ref_dim_customers_  [[32mPASS[0m in 0.50s]
+[0m08:42:14  
+[0m08:42:14  Finished running 1 incremental model, 1 table model, 14 data tests, 3 view models in 0 hours 0 minutes and 6.53 seconds (6.53s).
+[0m08:42:15  
+[0m08:42:15  [32mCompleted successfully[0m
+[0m08:42:15  
+[0m08:42:15  Done. PASS=19 WARN=0 ERROR=0 SKIP=0 TOTAL=19
+[0m08:42:19  Running with dbt=1.9.4
+[0m08:42:19  [[33mWARNING[0m]: Deprecated functionality
+The `log-path` config in `dbt_project.yml` has been deprecated, and will no
+longer be supported in a future version of dbt-core. If you wish to write dbt
+logs to a custom directory, please use the --log-path CLI flag or DBT_LOG_PATH
+env var instead.
+[0m08:42:19  [[33mWARNING[0m]: Deprecated functionality
+The `target-path` config in `dbt_project.yml` has been deprecated, and will no
+longer be supported in a future version of dbt-core. If you wish to write dbt
+artifacts to a custom directory, please use the --target-path CLI flag or
+DBT_TARGET_PATH env var instead.
+[0m08:42:19  Registered adapter: redshift=1.9.5
+[0m08:42:20  Found 5 models, 14 data tests, 2 sources, 508 macros
+[0m08:42:20  
+[0m08:42:20  Concurrency: 4 threads (target='redshift')
+[0m08:42:20  
+[0m08:42:21  Pulling freshness from warehouse metadata tables for 0 sources
+[0m08:42:21  1 of 2 START freshness of raw.customers ........................................ [RUN]
+[0m08:42:21  2 of 2 START freshness of raw.orders ........................................... [RUN]
+[0m08:42:21  2 of 2 PASS freshness of raw.orders ............................................ [[32mPASS[0m in 0.22s]
+[0m08:42:21  1 of 2 PASS freshness of raw.customers ......................................... [[32mPASS[0m in 0.23s]
+[0m08:42:21  
+[0m08:42:21  Finished running 2 sources in 0 hours 0 minutes and 0.94 seconds (0.94s).
+[0m08:42:21  Done.
+[0m08:42:25  Running with dbt=1.9.4
+[0m08:42:25  [[33mWARNING[0m]: Deprecated functionality
+The `log-path` config in `dbt_project.yml` has been deprecated, and will no
+longer be supported in a future version of dbt-core. If you wish to write dbt
+logs to a custom directory, please use the --log-path CLI flag or DBT_LOG_PATH
+env var instead.
+[0m08:42:25  [[33mWARNING[0m]: Deprecated functionality
+The `target-path` config in `dbt_project.yml` has been deprecated, and will no
+longer be supported in a future version of dbt-core. If you wish to write dbt
+artifacts to a custom directory, please use the --target-path CLI flag or
+DBT_TARGET_PATH env var instead.
+[0m08:42:25  Registered adapter: redshift=1.9.5
+[0m08:42:26  Found 5 models, 14 data tests, 2 sources, 508 macros
+[0m08:42:26  
+[0m08:42:26  Concurrency: 4 threads (target='redshift')
+[0m08:42:26  
+[0m08:42:27  Building catalog
+[0m08:42:30  Catalog written to /tmp/dbt-target/catalog.json
+ aws-elt-ops-runbook-airflow-scheduler-1 copy aws-elt-ops-runbook-airflow-scheduler-1:/tmp/dbt-target/run_results.json to proof/phase2-cloud/tests/dbt-run_results.json Copying
+ aws-elt-ops-runbook-airflow-scheduler-1 copy aws-elt-ops-runbook-airflow-scheduler-1:/tmp/dbt-target/run_results.json to proof/phase2-cloud/tests/dbt-run_results.json Copied
+ aws-elt-ops-runbook-airflow-scheduler-1 copy aws-elt-ops-runbook-airflow-scheduler-1:/tmp/dbt-target/index.html to proof/phase2-cloud/dbt-docs/index.html Copying
+ aws-elt-ops-runbook-airflow-scheduler-1 copy aws-elt-ops-runbook-airflow-scheduler-1:/tmp/dbt-target/index.html to proof/phase2-cloud/dbt-docs/index.html Copied
+ aws-elt-ops-runbook-airflow-scheduler-1 copy aws-elt-ops-runbook-airflow-scheduler-1:/tmp/dbt-target/manifest.json to proof/phase2-cloud/dbt-docs/manifest.json Copying
+ aws-elt-ops-runbook-airflow-scheduler-1 copy aws-elt-ops-runbook-airflow-scheduler-1:/tmp/dbt-target/manifest.json to proof/phase2-cloud/dbt-docs/manifest.json Copied
+ aws-elt-ops-runbook-airflow-scheduler-1 copy aws-elt-ops-runbook-airflow-scheduler-1:/tmp/dbt-target/catalog.json to proof/phase2-cloud/dbt-docs/catalog.json Copying
+ aws-elt-ops-runbook-airflow-scheduler-1 copy aws-elt-ops-runbook-airflow-scheduler-1:/tmp/dbt-target/catalog.json to proof/phase2-cloud/dbt-docs/catalog.json Copied
+

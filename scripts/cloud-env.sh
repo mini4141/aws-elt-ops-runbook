@@ -12,7 +12,7 @@ secret=json.load(sys.stdin)
 lines=open('.env').read().splitlines()
 out=[l for l in lines if l.split('=')[0] not in secret]
 out+= [f'{k}={v}' for k,v in secret.items()]
-out+= ['DBT_TARGET=redshift','LAKE_ENDPOINT=','LAKE_ACCESS_KEY=','LAKE_SECRET_KEY=','PORT_AIRFLOW=8080','PORT_GRAFANA=3000']
+out+= ['DBT_TARGET=redshift','LAKE_ENDPOINT=','LAKE_ACCESS_KEY=','LAKE_SECRET_KEY=','PORT_AIRFLOW=8080','BIND_ADDR=0.0.0.0','PORT_GRAFANA=3000']
 open('.env','w').write('\n'.join(o for o in out)+'\n')
 " 
 FERNET=$(python3 -c "import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())")

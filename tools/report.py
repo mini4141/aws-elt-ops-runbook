@@ -67,7 +67,7 @@ def freshness_lag() -> float | None:
         conn = psycopg2.connect(host=os.environ["WAREHOUSE_HOST"], port=os.environ["WAREHOUSE_PORT"], user=os.environ["WAREHOUSE_USER"],
                                 password=os.environ["WAREHOUSE_PASSWORD"], dbname=os.environ["WAREHOUSE_DB"], connect_timeout=15)
         cur = conn.cursor()
-        cur.execute("SELECT MAX(_loaded_at) FROM raw.orders")
+        cur.execute("SELECT MAX(_loaded_at) FROM elt_raw.orders")
         last = cur.fetchone()[0]
         return (datetime.now(timezone.utc).replace(tzinfo=None) - last).total_seconds() if last else None
     except Exception:

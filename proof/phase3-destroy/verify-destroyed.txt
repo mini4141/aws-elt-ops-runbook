@@ -1,0 +1,22 @@
+ok: no Redshift Serverless workgroup
+ok: no Redshift Serverless namespace
+ok: no RDS instance
+ok: no EC2 instance
+ok: no EBS volume
+ok: no NAT gateway
+ok: no Elastic IP
+ok: no S3 bucket
+ok: no secret
+ok: no CloudWatch log group
+ok: no IAM role
+tagging API:
+tag index lists arn:aws:ec2:ap-southeast-2:<account-id>:instance/i-0fe30c2558440ed70 but the direct checks above found no live resource: confirm
+tag index lists (free or lagging): arn:aws:ec2:ap-southeast-2:<account-id>:vpc-endpoint/vpce-0724866d562871a56
+tag index lists arn:aws:ec2:ap-southeast-2:<account-id>:volume/vol-05bc896f81430f035 but the direct checks above found no live resource: confirm
+tag index lists (free or lagging): arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-0477c925cfed204e1
+RESULT: nothing billable remains
+
+Direct confirmation of the tag-index hits (the index lags by minutes):
+instance state: terminated
+volume: InvalidVolume.NotFound
+vpc endpoint: InvalidVpcEndpointId.NotFound

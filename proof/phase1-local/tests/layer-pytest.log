@@ -6,6 +6,6 @@ tests/test_dag_integrity.py::test_dag_imports_without_errors
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 --------------------- generated xml file: /tmp/pytest.xml ----------------------
-5 passed, 1 warning in 4.62s
+5 passed, 1 warning in 4.36s
  aws-elt-ops-runbook-airflow-scheduler-1 Copying aws-elt-ops-runbook-airflow-scheduler-1:/tmp/pytest.xml to proof/phase1-local/tests/pytest-junit.xml
  aws-elt-ops-runbook-airflow-scheduler-1 Copied aws-elt-ops-runbook-airflow-scheduler-1:/tmp/pytest.xml to proof/phase1-local/tests/pytest-junit.xml

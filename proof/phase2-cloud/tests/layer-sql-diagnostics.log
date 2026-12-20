@@ -1,0 +1,61 @@
+== sql/diagnostics/sqlserver-changes.sql
+orders	10000	2026-12-20 08:19:14.115000
+customers	1000	2026-12-20 08:12:13.425000
+== sql/diagnostics/sqlserver-columns.sql
+customers	1	id	int
+customers	2	name	nvarchar
+customers	3	country	char
+customers	4	updated_at	datetime2
+orders	1	id	int
+orders	2	customer_id	int
+orders	3	amount	decimal
+orders	4	status	varchar
+orders	5	updated_at	datetime2
+== sql/diagnostics/sqlserver-indexes.sql
+customers	ix_customers_updated_at	0	3
+customers	PK__customer__3213E83F1EA5BDB1	0	3
+orders	ix_orders_updated_at	0	3
+orders	PK__orders__3213E83FDA8AE61D	0	3
+== sql/diagnostics/redshift-load-errors.sql
+user_id	query_id	transaction_id	session_id	database_name	status	table_name	start_time	end_time	duration	data_source	file_format	loaded_rows	loaded_bytes	source_file_count	source_file_bytes	file_count_scanned	file_bytes_scanned	error_count	copy_job_id
+100	612353	6756	1073766503	warehouse	completed	stage_customers	2026-12-20 08:41:14.803947	2026-12-20 08:41:15.510406	706459	s3://aws-elt-ops-runbook-7e5b92/landing/customers/manual__2026-12-20T0840240000.parquet	Parquet	1000	37893	1	20184	1	20184	0	0
+100	612316	6639	1073996190	warehouse	completed	stage_orders	2026-12-20 08:40:50.964484	2026-12-20 08:40:51.869466	904982	s3://aws-elt-ops-runbook-7e5b92/landing/orders/manual__2026-12-20T0840240000.parquet	Parquet	10000	385000	1	206183	1	206183	0	0
+== sql/diagnostics/redshift-sys-query.sql
+query_id	user_id	query_type	status	elapsed_ms	query_text
+612790	100	UTILITY	success   	1	SET datestyle TO 'ISO'
+612788	100	SELECT	success   	1114	-- Redshift Serverless: COPY history (use after a failed load task).\n
+612787	100	UTILITY	success   	1	SET datestyle TO 'ISO'
+612786	100	UTILITY	success   	3	rollback
+612783	100	SELECT	success   	2695	/* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "orders_elt"
+612782	100	SELECT	success   	5	/* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "orders_elt"
+612781	100	SELECT	success   	128	/* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "orders_elt"
+612780	100	UTILITY	success   	3	BEGIN
+612779	100	SELECT	success   	4	select pg_backend_pid()
+612778	100	UTILITY	success   	3	rollback
+612777	100	SELECT	success   	39	/* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "orders_elt"
+612776	100	UTILITY	success   	1	BEGIN
+612775	100	SELECT	success   	3	select pg_backend_pid()
+612774	100	UTILITY	success   	4	rollback
+612773	100	UTILITY	success   	3	rollback
+612772	100	SELECT	success   	17	/* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "orders_elt"
+612771	100	SELECT	success   	16	/* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "orders_elt"
+612770	100	UTILITY	success   	2	BEGIN
+612769	100	UTILITY	success   	2	BEGIN
+612768	100	SELECT	success   	3	select pg_backend_pid()
+612767	100	SELECT	success   	4	select pg_backend_pid()
+612766	100	UTILITY	success   	1	COMMIT
+612765	100	UTILITY	success   	2	BEGIN
+612764	100	SELECT	success   	3	select pg_backend_pid()
+612762	100	SELECT	success   	19	/* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "orders_elt"
+== sql/diagnostics/redshift-table-info.sql
+schema	table	diststyle	sortkey1	tbl_rows	size_mb
+analytics_marts	dim_customers	AUTO(EVEN)	AUTO(SORTKEY)	1000	30
+analytics_marts	fct_orders	AUTO(EVEN)	AUTO(SORTKEY)	10001	144
+elt_raw	customers	AUTO(EVEN)	AUTO(SORTKEY)	1000	32
+elt_raw	orders	AUTO(EVEN)	AUTO(SORTKEY)	10000	135
+== plan: warehouse mart query (Redshift)
+QUERY PLAN
+XN HashAggregate  (cost=175.00..175.03 rows=5 width=22)
+  ->  XN Seq Scan on fct_orders  (cost=0.00..100.00 rows=10000 width=22)
+diagnostics OK
+

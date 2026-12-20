@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 export MSYS_NO_PATHCONV=1
+command -v python >/dev/null 2>&1 || python() { python3 "$@"; }
 
 load_env() {
   [ -f .env ] || cp .env.example .env
