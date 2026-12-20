@@ -9,15 +9,15 @@ The source team renamed `dbo.orders.amount` to `total_amount`. The schema check 
 No load ran between the break and the recovery. Warehouse data stayed consistent (no partial load) and became stale for the length of the MTTR.
 
 ## Timeline (UTC)
-- 2026-12-20T07:58:47Z: source column renamed
-- 2026-12-20T07:59:25Z: alert `elt_task_failed` fired, runbook https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/schema-drift.md
-- 2026-12-20T07:59:44Z: column map updated (`orders.amount -> total_amount`)
-- 2026-12-20T08:00:41Z: backfill `backfill__2026-12-20T07:00:00+00:00` green, dbt tests and source freshness pass, alert resolved
+- 2026-12-20T08:12:15Z: source column renamed
+- 2026-12-20T08:13:07Z: alert `elt_task_failed` fired, runbook https://github.com/mini4141/aws-elt-ops-runbook/blob/main/runbooks/schema-drift.md
+- 2026-12-20T08:13:28Z: column map updated (`orders.amount -> total_amount`)
+- 2026-12-20T08:14:28Z: backfill `backfill__2026-12-20T08:00:00+00:00` green, dbt tests and source freshness pass, alert resolved
 
 ## Detection and response
-- Time to detect: 38 s
-- Time to fix: 19 s
-- Time to recover (MTTR): 1 min 54 s
+- Time to detect: 52 s
+- Time to fix: 21 s
+- Time to recover (MTTR): 2 min 13 s
 
 ## Root cause
 A source change without notice. The pipeline read columns by name, so the rename broke the extract query. The schema check turned a late, confusing SQL error into a clear failure with the fix hint.

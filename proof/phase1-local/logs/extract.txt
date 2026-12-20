@@ -1,13 +1,14 @@
-===== run scheduled__2026-12-20T06:00:00+00:00
-[2026-12-20T07:23:29.588+0000] {logging_mixin.py:190} INFO - extract orders: 10000 rows since 1900-01-01 00:00:00 -> s3://elt-landing/landing/orders/scheduled__2026-12-20T0600000000.parquet
-[2026-12-20T07:23:34.440+0000] {logging_mixin.py:190} INFO - load orders: 10000 rows into raw.orders (postgres)
-[2026-12-20T07:23:51.647+0000] {logging_mixin.py:190} INFO - load customers: 1000 rows into raw.customers (postgres)
-[2026-12-20T07:23:53.511+0000] {logging_mixin.py:190} INFO - reconcile orders: source=10000 raw=10000 diff=0
-[2026-12-20T07:23:53.584+0000] {logging_mixin.py:190} INFO - reconcile customers: source=1000 raw=1000 diff=0
-===== run manual__2026-12-20T07:57:59+00:00
-[2026-12-20T07:58:04.428+0000] {logging_mixin.py:190} INFO - extract orders: 20 rows since 2026-12-20 07:52:05.361000 -> s3://elt-landing/landing/orders/manual__2026-12-20T0757590000.parquet
-[2026-12-20T07:58:08.079+0000] {logging_mixin.py:190} INFO - load orders: 20 rows into raw.orders (postgres)
-[2026-12-20T07:58:04.469+0000] {logging_mixin.py:190} INFO - extract customers: 1 rows since 2026-12-20 07:16:13.059000 -> s3://elt-landing/landing/customers/manual__2026-12-20T0757590000.parquet
-[2026-12-20T07:58:07.997+0000] {logging_mixin.py:190} INFO - load customers: 1 rows into raw.customers (postgres)
-[2026-12-20T07:58:10.229+0000] {logging_mixin.py:190} INFO - reconcile orders: source=10000 raw=10000 diff=0
-[2026-12-20T07:58:10.287+0000] {logging_mixin.py:190} INFO - reconcile customers: source=1000 raw=1000 diff=0
+----- task extract_orders
+[2026-12-20T08:09:33.481+0000] {logging_mixin.py:190} INFO - extract orders: 20 rows since 2026-12-20 07:58:49.544000 -> s3://elt-landing/landing/orders/manual__2026-12-20T0809280000.parquet
+----- task load_orders
+[2026-12-20T08:09:36.689+0000] {logging_mixin.py:190} INFO - load orders: 20 rows into raw.orders (postgres)
+----- task extract_customers
+[2026-12-20T08:09:33.475+0000] {logging_mixin.py:190} INFO - extract customers: 1 rows since 2026-12-20 07:16:13.059000 -> s3://elt-landing/landing/customers/manual__2026-12-20T0809280000.parquet
+----- task load_customers
+[2026-12-20T08:09:36.821+0000] {logging_mixin.py:190} INFO - load customers: 1 rows into raw.customers (postgres)
+----- task reconcile
+[2026-12-20T08:09:38.111+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: orders_elt.reconcile manual__2026-12-20T08:09:28+00:00 [queued]>
+[2026-12-20T08:09:38.129+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: orders_elt.reconcile manual__2026-12-20T08:09:28+00:00 [queued]>
+[2026-12-20T08:09:38.270+0000] {task_command.py:467} INFO - Running <TaskInstance: orders_elt.reconcile manual__2026-12-20T08:09:28+00:00 [running]> on host fadc1542df58
+[2026-12-20T08:09:38.554+0000] {logging_mixin.py:190} INFO - reconcile orders: source=10000 raw=10000 diff=0
+[2026-12-20T08:09:38.619+0000] {logging_mixin.py:190} INFO - reconcile customers: source=1000 raw=1000 diff=0

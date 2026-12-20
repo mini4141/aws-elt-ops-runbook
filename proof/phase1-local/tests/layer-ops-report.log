@@ -1,19 +1,19 @@
 # Weekly operations report: DAG `orders_elt`
-Period: last 7 days, generated 2026-12-20 08:00 UTC from the Airflow metadata database.
+Period: last 7 days, generated 2026-12-20 08:14 UTC from the Airflow metadata database.
 
 | Metric | Value |
 |---|---|
-| Runs | 15 |
-| Successful | 11 |
-| Failed | 4 |
-| Success rate | 73% |
-| Average successful run | 44 s |
-| MTTR (failed run to next green run) | 3 min 56 s |
-| Data freshness now | 45 s since the last load |
+| Runs | 19 |
+| Successful | 14 |
+| Failed | 5 |
+| Success rate | 74% |
+| Average successful run | 42 s |
+| MTTR (failed run to next green run) | 3 min 30 s |
+| Data freshness now | 50 s since the last load |
 
 ## Failures by task
 
-- `check_schema`: 4
+- `check_schema`: 5
 
 ## Notes
 
